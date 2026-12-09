@@ -7,7 +7,7 @@ import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
 
 ## Step 2.1: Install Claude Code
 
-Always check the official page first, since the recommended method can change: **[code.claude.com/docs](https://code.claude.com/docs)** → Setup. *(Verified November 2026.)*
+Always check the official page first, since the recommended method can change: **[code.claude.com/docs](https://code.claude.com/docs)** → Setup. *(Verified December 2026.)*
 
 <Steps>
 
@@ -106,14 +106,16 @@ Just type in plain English. Try:
 
 > *"Explain what you can do in this folder, then create a simple web page that says hello and open it in my browser."*
 
-Claude will propose actions and **ask permission** before editing files or running commands. Read what it wants to do, then approve. You are always in control.
+Claude starts in **auto mode**: instead of asking you before every step, a second AI model checks each action in the background and blocks risky ones, such as deleting files that were already there, force-pushing, or sending your data somewhere outside your project. You'll see a notice when something is blocked. Watch what Claude does and press **Esc** to stop it at any time.
+
+Prefer to approve each step yourself while you learn? Press **Shift + Tab** until the mode shows **Manual**. Then Claude will **ask permission** before editing files or running commands.
 
 ## Step 2.4: The controls you must know
 
 - **Enter** — send your message.
 - **Esc** — stop Claude mid-task (safe; nothing breaks).
-- **Esc twice** — jump back to an earlier message and try again.
-- **Shift + Tab** — cycle modes: normal → auto-accept edits → **Plan mode**.
+- **Esc twice** — jump back to an earlier message and try again, undoing Claude's edits if you want (same as `/rewind`).
+- **Shift + Tab** — cycle modes: **Manual** (asks before most actions) → accept edits → **Plan mode** → **Auto** (the default; a safety check approves actions for you).
 - **@filename** — point Claude at a specific file.
 - **Drag an image** or screenshot into the terminal to show Claude what you mean.
 - **!** at the start of a line — run a terminal command directly.
@@ -127,11 +129,14 @@ Type `/` to see them all. The essentials:
 - `/clear` — start fresh. Use it between unrelated tasks; old context makes Claude worse, not better.
 - `/compact` — summarise a long conversation to free up space. Use `/context` to see how full it is.
 - `/model` — choose which Claude model to use.
+- `/effort` — choose how hard Claude thinks: lower is faster, higher is more careful.
+- `/rewind` — undo: roll your files and the conversation back to an earlier point.
 - `/permissions` — decide what Claude may do without asking.
 - `/mcp` — see and manage connected tools.
 - `/agents` — shows where your specialised helper agents (subagents) are saved. To create one, just ask Claude ([Part 4.4](/claude-starter-guide/part-4-extend-claude-code/#44-subagents)).
 - `/resume` — pick up a past session. (Or start with `claude --continue`.)
-- `/cost` or `/usage` — see how much you've used.
+- `/usage` — see how much of your plan you've used. (`/cost` does the same.)
+- `/doctor` — check your setup for problems without leaving Claude.
 - `/help` — everything else.
 
 ## Step 2.6: Write a great CLAUDE.md
@@ -165,10 +170,14 @@ When Claude makes the same mistake twice, tell it: *"Add a rule to CLAUDE.md so 
 
 ## Step 2.7: Set safe permissions
 
-Run `/permissions` and allow the harmless, repetitive things (like reading files) so Claude stops asking every time, while still asking before deleting or pushing.
+Auto mode (the default) keeps prompts rare while blocking risky actions. A few habits keep it safe:
+
+- **Say your limits out loud.** Tell Claude things like *"don't push until I've reviewed it."* Auto mode's safety check treats limits you state as blocks.
+- **Want to approve everything yourself?** Use **Manual** mode (Shift + Tab). To make it your default, ask Claude: *"Set my default permission mode to manual in my settings."*
+- **Something was blocked that you wanted?** Run `/permissions` and open **Recently blocked** to approve it.
 
 :::caution
-You may see advice to run Claude with "skip all permissions". **Don't**, as a beginner. It lets Claude run anything without asking.
+You may see advice to run Claude with "skip all permissions" (bypass mode). **Don't**, as a beginner. It removes even auto mode's safety check, and Anthropic recommends it only for isolated test machines. Auto mode also isn't a guarantee: still read what Claude did before you push or share anything.
 :::
 
 ## Step 2.8: Other ways to use Claude Code
