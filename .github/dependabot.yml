@@ -1,0 +1,8 @@
+# Actions are pinned to commit SHAs (a moved tag can't swap the code that runs);
+# Dependabot opens a weekly PR when a pinned action has a new release.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
