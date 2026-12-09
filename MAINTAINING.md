@@ -38,7 +38,9 @@ Set up a public GitHub repo called claude-starter-guide for the guide in this fo
      page and current web results. Fix anything deprecated, renamed or broken. Refresh
      the Living Toolkit recommendations. Update the 'Last reviewed' date. Open ONE pull
      request titled 'Weekly guide update <date>' listing every change and its source.
-     If nothing changed, open no pull request."
+     Always update the date and open the pull request, even if nothing else changed."
+   (The live workflow uses a longer step-by-step version of this prompt that names
+   the exact doc pages to read; copy it from .github/workflows/weekly-update.yml.)
    - allows the tools it needs: web search, web fetch, read, edit, git and gh.
 4. Push everything to GitHub, then tell me the live site link and remind me to add
    the CLAUDE_CODE_OAUTH_TOKEN secret. Explain each step in plain English.
