@@ -4,7 +4,7 @@ description: For readers who've finished the guide — harnesses, subagents and 
 ---
 
 :::note[Intermediate–advanced]
-You don't need this page to get started. Come back once Parts 1–4 feel comfortable. Each section explains one idea in plain English, says when you'd use it, and ends with a small **Try it** and the official sources it's based on. Several of these features are new, so check the linked docs if something looks different. *(Verified November 2026.)*
+You don't need this page to get started. Come back once Parts 1–4 feel comfortable. Each section explains one idea in plain English, says when you'd use it, and ends with a small **Try it** and the official sources it's based on. Several of these features are new, so check the linked docs if something looks different. *(Verified December 2026.)*
 :::
 
 ## 9.1 Harnesses: what's actually running
