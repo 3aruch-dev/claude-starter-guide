@@ -28,11 +28,11 @@ Easiest way to make one: *"Create a skill for how I like my weekly reports writt
 
 ## 4.3 Your own slash commands (now part of skills)
 
-Custom slash commands have been merged into skills. To save a prompt you use often, create `.claude/skills/review/SKILL.md` with a short name and description at the top, then type `/review` to run it. (Note: `/review` is also a built-in alias for `/code-review`, so pick a different name such as `/weekly-report` to avoid a clash.) Old `.claude/commands/` files still work, but use skills for anything new. *(Verified November 2026.)*
+Custom slash commands have been merged into skills. To save a prompt you use often, create `.claude/skills/review/SKILL.md` with a short name and description at the top, then type `/review` to run it. (Note: `/review` is also a built-in alias for `/code-review`, so pick a different name such as `/weekly-report` to avoid a clash.) Old `.claude/commands/` files still work, but use skills for anything new. *(Verified December 2026.)*
 
 ## 4.4 Subagents
 
-Subagents are specialists (a code reviewer, a researcher, a tester), each with its own instructions and tools. They keep your main conversation clean. To make one, just ask Claude, e.g. *"Create a code-reviewer subagent for this project."* It saves a small Markdown file in `.claude/agents/` (this project) or `~/.claude/agents/` (all your projects), which you can edit yourself. *(Verified November 2026: `/agents` no longer opens a step-by-step setup; it points you to these folders.)* When you're ready for teams of agents working together, see [Part 9](/claude-starter-guide/part-9-going-further/#92-subagents-and-orchestrators).
+Subagents are specialists (a code reviewer, a researcher, a tester), each with its own instructions and tools. They keep your main conversation clean. To make one, just ask Claude, e.g. *"Create a code-reviewer subagent for this project."* It saves a small Markdown file in `.claude/agents/` (this project) or `~/.claude/agents/` (all your projects), which you can edit yourself. *(Verified December 2026: `/agents` no longer opens a step-by-step setup; it points you to these folders.)* When you're ready for teams of agents working together, see [Part 9](/claude-starter-guide/part-9-going-further/#92-subagents-and-orchestrators).
 
 ## 4.5 Hooks
 
