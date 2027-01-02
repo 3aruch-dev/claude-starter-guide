@@ -135,10 +135,36 @@ starlight-tabs [role='tab'][aria-selected='true'] {
 		radial-gradient(40rem 24rem at -10% 10rem, var(--guide-glow), transparent 70%);
 	background-repeat: no-repeat;
 }
-/* Top bar: solid, so page content never shows through it while scrolling */
+/* Top bar: frosted glass. Content scrolling underneath is blurred into a soft
+   wash of colour, so it never competes with the logo, search or menu.
+   The blur layer is twice as tall as the bar and masked back down to it:
+   browsers leave text sharp right at a blur's bottom edge, so the edge is
+   kept out of sight. */
 header.header {
 	background-color: var(--sl-color-bg-nav);
 	border-bottom: 1px solid var(--sl-color-hairline-shade);
+	box-shadow: 0 10px 30px -18px hsla(20, 30%, 5%, 0.55);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+	header.header {
+		background-color: transparent;
+	}
+	header.header::before {
+		content: '';
+		position: absolute;
+		inset: 0 0 -100% 0;
+		z-index: -1;
+		pointer-events: none;
+		background: linear-gradient(
+			to bottom,
+			color-mix(in srgb, var(--sl-color-bg-nav) 70%, transparent) 50%,
+			transparent 50%
+		);
+		-webkit-backdrop-filter: blur(20px) saturate(170%);
+		backdrop-filter: blur(20px) saturate(170%);
+		-webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 50%);
+		mask-image: linear-gradient(to bottom, #000 50%, transparent 50%);
+	}
 }
 /* ---------- Asides: calm teal tips that sit well beside the terracotta ---------- */
 :root {
