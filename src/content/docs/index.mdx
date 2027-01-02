@@ -8,9 +8,6 @@ pagefind: true
 hero:
   title: The Claude Code Starter Guide
   tagline: From zero to using AI better than 99% of your peers — for Mac and Windows
-  image:
-    file: ../../assets/hero.svg
-    alt: A Mac terminal running Claude Code in front of a Windows PowerShell window
   actions:
     - text: Start here
       link: /claude-starter-guide/part-0-key-words/
@@ -21,52 +18,13 @@ hero:
       variant: minimal
 ---
 
-import { CardGrid } from '@astrojs/starlight/components';
-import PartCard from '../../components/PartCard.astro';
-
-<ul class="guide-stats not-content" aria-label="About this guide">
-	<li><strong>10</strong> short parts</li>
-	<li><strong>Mac</strong> &amp; <strong>Windows</strong></li>
-	<li><strong>Free</strong>, no sign&#8209;up</li>
-	<li>Updated <strong>weekly</strong></li>
-</ul>
-
-<p class="guide-eyebrow">What's inside</p>
+import PartPath from '../../components/PartPath.astro';
 
 ## Ten short parts, one clear path
 
-<CardGrid>
-	<PartCard part="Part 0" title="Key words in plain English" icon="open-book" href="/claude-starter-guide/part-0-key-words/">
-		Terminal, Git, MCP, skills — every term you'll meet, explained in one line each.
-	</PartCard>
-	<PartCard part="Part 1" title="Foundations — set up your computer" icon="laptop" href="/claude-starter-guide/part-1-foundations/">
-		Accounts, the terminal, a package manager, Git, Node.js and VS Code, step by step.
-	</PartCard>
-	<PartCard part="Part 2" title="Install and set up Claude Code (the bedrock)" icon="rocket" href="/claude-starter-guide/part-2-claude-code/">
-		Install it, log in, learn the controls and write a great CLAUDE.md.
-	</PartCard>
-	<PartCard part="Part 3" title="Work like the top 1%" icon="star" href="/claude-starter-guide/part-3-work-like-the-top-1/">
-		The habits that separate people: plan first, give context, keep it clean.
-	</PartCard>
-	<PartCard part="Part 4" title="Extend Claude Code" icon="puzzle" href="/claude-starter-guide/part-4-extend-claude-code/">
-		MCP servers, skills, subagents, hooks and plugins.
-	</PartCard>
-	<PartCard part="Part 5" title="Beyond Claude Code — the wider AI toolkit" icon="setting" href="/claude-starter-guide/part-5-wider-ai-toolkit/">
-		Codex, chat apps, AI editors and the supporting tools worth having.
-	</PartCard>
-	<PartCard part="Part 6" title="The Living Toolkit" icon="random" href="/claude-starter-guide/part-6-living-toolkit/">
-		The best current tools, skills and MCP servers — reviewed every week.
-	</PartCard>
-	<PartCard part="Part 7" title="Your first-week checklist" icon="approve-check" href="/claude-starter-guide/part-7-first-week-checklist/">
-		Nine things to tick off in your first week.
-	</PartCard>
-	<PartCard part="Part 8" title="Getting unstuck" icon="information" href="/claude-starter-guide/part-8-getting-unstuck/">
-		Quick fixes for the problems beginners hit most.
-	</PartCard>
-	<PartCard part="Part 9" title="Going further" icon="rocket" href="/claude-starter-guide/part-9-going-further/">
-		Harnesses, subagents and agent teams, scheduled tasks, and agents that keep running in the cloud.
-	</PartCard>
-</CardGrid>
+Go in order the first time. Each part builds on the one before, and none takes more than an evening.
+
+<PartPath />
 
 ## How to use this guide
 
