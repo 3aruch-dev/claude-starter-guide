@@ -135,10 +135,10 @@ starlight-tabs [role='tab'][aria-selected='true'] {
 		radial-gradient(40rem 24rem at -10% 10rem, var(--guide-glow), transparent 70%);
 	background-repeat: no-repeat;
 }
-[data-has-hero] header.header {
-	background-color: transparent;
-	backdrop-filter: blur(12px);
-	-webkit-backdrop-filter: blur(12px);
+/* Top bar: solid, so page content never shows through it while scrolling */
+header.header {
+	background-color: var(--sl-color-bg-nav);
+	border-bottom: 1px solid var(--sl-color-hairline-shade);
 }
 /* ---------- Asides: calm teal tips that sit well beside the terracotta ---------- */
 :root {
