@@ -1,0 +1,247 @@
+---
+// The home page "route map": every Part in order, grouped into stages,
+// joined by one line so it reads as a path from start to finish.
+import { Icon } from '@astrojs/starlight/components';
+
+const base = '/claude-starter-guide/';
+const stages = [
+	{
+		name: 'Start here',
+		note: 'Ten minutes, no installs.',
+		parts: [
+			{ n: 0, slug: 'part-0-key-words', title: 'Key words in plain English', body: 'Terminal, Git, MCP, skills: every term you’ll meet, explained in one line each.' },
+		],
+	},
+	{
+		name: 'The foundations',
+		note: 'Set up once. Rarely changes.',
+		parts: [
+			{ n: 1, slug: 'part-1-foundations', title: 'Set up your computer', body: 'Accounts, the terminal, a package manager, Git, Node.js and VS Code, step by step.' },
+			{ n: 2, slug: 'part-2-claude-code', title: 'Install and set up Claude Code', body: 'Install it, log in, learn the controls and write a great CLAUDE.md.' },
+			{ n: 3, slug: 'part-3-work-like-the-top-1', title: 'Work like the top 1%', body: 'The habits that separate people: plan first, give context, keep it clean.' },
+			{ n: 4, slug: 'part-4-extend-claude-code', title: 'Extend Claude Code', body: 'MCP servers, skills, subagents, hooks and plugins.' },
+		],
+	},
+	{
+		name: 'Beyond the basics',
+		note: 'The wider toolkit, kept current.',
+		parts: [
+			{ n: 5, slug: 'part-5-wider-ai-toolkit', title: 'The wider AI toolkit', body: 'Codex, chat apps, AI editors and the supporting tools worth having.' },
+			{ n: 6, slug: 'part-6-living-toolkit', title: 'The Living Toolkit', body: 'The best current tools, skills and MCP servers.', badge: 'Updated weekly' },
+		],
+	},
+	{
+		name: 'Keep going',
+		note: 'Build the habit. Fix the snags.',
+		parts: [
+			{ n: 7, slug: 'part-7-first-week-checklist', title: 'Your first-week checklist', body: 'Nine things to tick off in your first week, with your progress saved.' },
+			{ n: 8, slug: 'part-8-getting-unstuck', title: 'Getting unstuck', body: 'Quick fixes for the problems beginners hit most.' },
+			{ n: 9, slug: 'part-9-going-further', title: 'Going further', body: 'Subagents, agent teams, scheduled tasks and agents that keep running in the cloud.' },
+		],
+	},
+];
+---
+
+<ol class="path not-content" aria-label="The ten parts of the guide, in order">
+	{
+		stages.map((stage) => (
+			<li class="stage">
+				<div class="stage-head">
+					<h3>{stage.name}</h3>
+					<p>{stage.note}</p>
+				</div>
+				<ol class="stops">
+					{stage.parts.map((p) => (
+						<li>
+							<a class="stop" href={`${base}${p.slug}/`}>
+								<span class="num" aria-hidden="true">{p.n}</span>
+								<span class="text">
+									<span class="title">
+										<span class="sr-only">Part {p.n}: </span>
+										{p.title}
+										{p.badge && <span class="badge">{p.badge}</span>}
+									</span>
+									<span class="body">{p.body}</span>
+								</span>
+								<Icon name="right-arrow" size="1.15rem" class="arrow" />
+							</a>
+						</li>
+					))}
+				</ol>
+			</li>
+		))
+	}
+</ol>
+
+<style>
+	.path {
+		--num: 2.6rem;
+		margin: 1.5rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	.path li {
+		margin: 0;
+	}
+	.stage {
+		display: grid;
+		gap: 0.5rem;
+	}
+	.stage + .stage {
+		margin-top: 1.75rem;
+	}
+	.stage-head h3 {
+		margin: 0;
+		font-size: var(--sl-text-lg);
+		font-weight: 700;
+		letter-spacing: -0.01em;
+		color: var(--sl-color-white);
+	}
+	.stage-head p {
+		margin: 0.15rem 0 0;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+	}
+	.stops {
+		position: relative;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	/* The line that joins the stops */
+	.stops::before {
+		content: '';
+		position: absolute;
+		inset-block: 2rem;
+		inset-inline-start: calc(0.75rem + var(--num) / 2 - 1px);
+		width: 2px;
+		background: linear-gradient(var(--sl-color-accent), var(--sl-color-accent-low));
+		opacity: 0.55;
+	}
+	.stop {
+		position: relative;
+		display: grid;
+		grid-template-columns: var(--num) minmax(0, 1fr) auto;
+		align-items: center;
+		gap: 1rem;
+		padding: 0.85rem 1rem 0.85rem 0.75rem;
+		border-radius: 0.9rem;
+		color: var(--sl-color-gray-2);
+		text-decoration: none;
+		transition: background-color 0.15s ease;
+	}
+	.stop:hover,
+	.stop:focus-visible {
+		background: var(--guide-card-bg);
+	}
+	.stop:focus-visible {
+		outline: 2px solid var(--sl-color-accent);
+		outline-offset: 0;
+	}
+	.num {
+		position: relative;
+		display: grid;
+		place-items: center;
+		width: var(--num);
+		height: var(--num);
+		border: 2px solid var(--sl-color-accent);
+		border-radius: 50%;
+		background: var(--sl-color-bg);
+		font-size: var(--sl-text-lg);
+		font-weight: 800;
+		font-variant-numeric: tabular-nums;
+		color: var(--sl-color-text-accent);
+		transition:
+			background-color 0.15s ease,
+			color 0.15s ease;
+	}
+	.stop:hover .num,
+	.stop:focus-visible .num {
+		background: var(--sl-color-accent);
+		color: var(--sl-color-black);
+	}
+	.text {
+		display: grid;
+		gap: 0.15rem;
+	}
+	.title {
+		font-size: var(--sl-text-lg);
+		font-weight: 650;
+		line-height: 1.3;
+		color: var(--sl-color-white);
+	}
+	.badge {
+		display: inline-block;
+		margin-inline-start: 0.5rem;
+		padding: 0.05rem 0.55rem;
+		border-radius: 999px;
+		background: var(--guide-tip-low);
+		color: var(--guide-tip-high);
+		font-size: var(--sl-text-xs);
+		font-weight: 650;
+		vertical-align: 0.15em;
+		white-space: nowrap;
+	}
+	.body {
+		font-size: var(--sl-text-sm);
+		line-height: 1.5;
+	}
+	.stop :global(.arrow) {
+		color: var(--sl-color-text-accent);
+		opacity: 0.5;
+		transition:
+			opacity 0.15s ease,
+			transform 0.15s ease;
+	}
+	.stop:hover :global(.arrow),
+	.stop:focus-visible :global(.arrow) {
+		opacity: 1;
+		transform: translateX(3px);
+	}
+
+	@media (min-width: 50rem) {
+		.stage {
+			grid-template-columns: 12rem minmax(0, 1fr);
+			gap: 1.5rem;
+		}
+		.stage-head {
+			padding-top: 1.15rem;
+		}
+		.stage + .stage {
+			margin-top: 0.5rem;
+			padding-top: 0.5rem;
+			border-top: 1px solid var(--sl-color-hairline);
+		}
+	}
+	@media (max-width: 30rem) {
+		.path {
+			--num: 2.2rem;
+		}
+		.stop {
+			gap: 0.8rem;
+			padding-inline: 0.4rem 0.5rem;
+		}
+		.stops::before {
+			inset-inline-start: calc(0.4rem + var(--num) / 2 - 1px);
+		}
+		.num {
+			font-size: var(--sl-text-base);
+		}
+		.title {
+			font-size: var(--sl-text-base);
+		}
+		.stop {
+			grid-template-columns: var(--num) minmax(0, 1fr);
+		}
+		.stop :global(.arrow) {
+			display: none;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.stop,
+		.num,
+		.stop :global(.arrow) {
+			transition: none;
+		}
+	}
+</style>

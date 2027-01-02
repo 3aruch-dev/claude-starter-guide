@@ -39,6 +39,7 @@ export default defineConfig({
 			],
 			components: {
 				Footer: './src/components/Footer.astro',
+				Hero: './src/components/Hero.astro',
 			},
 			// Social preview (how the link looks when shared on LinkedIn and elsewhere).
 			// Starlight already adds og:title, og:description, og:url and twitter:card.
